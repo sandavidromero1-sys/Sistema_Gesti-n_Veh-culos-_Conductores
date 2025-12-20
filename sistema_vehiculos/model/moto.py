@@ -11,9 +11,13 @@ class Moto (Vehiculo, Movible):
             raise ValueError("La moto no puede inicar la jornada: El casco es obligatorio")
         if not self._soat_vigente:
             raise ValueError("La moto no puede iniciar la jornada: El SOAT es obligatorio")
+        if self._conductor is None:
+            raise ValueError("La moto no tiene conductor asignado.")
         
-        print(f"La moto de placa {self._placa} iniciara la jornada correctamente.")
+        print("*** Se inician la jornada de la moto***")
+        print(f"\n-Moto placa {self._placa} inicia jornada")
+        print(f"-Marca: {self._marca}\n-Color: {self._color}\n-Conductor: {self._conductor.nombre} -Licencia: {self._conductor.licencia}")
         
     def mover(self) -> None:
-        print(f"La moto {self._placa} se esta desplazando")
+        print(f"\n-La moto {self._placa} se esta desplazando")
         

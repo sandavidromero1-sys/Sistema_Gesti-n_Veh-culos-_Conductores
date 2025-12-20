@@ -17,10 +17,15 @@ class Camion (Vehiculo,Movible) :
             raise ValueError("El camion no puede inicar la jornada: El soat es obligatorio")
         if self._peso_actual > self._peso_maximo:
             raise ValueError("El camion no puede iniciar la jornada: El peso es mayor al maximo permitido")
+        if self._conductor is None:
+            raise ValueError("El camión no tiene conductor asignado.")
         
-        print(f"El camion de placa {self._placa} iniciara la  jornada correctamente.")
+        print("*** Se inician la jornada del camion ***")
+        print(f"\n-Camión placa {self._placa} inicia jornada")
+        print(f"-Marca: {self._marca}\n-Color: {self._color}\n-Conductor: {self._conductor.nombre} - Licencia: {self._conductor.licencia}")
+        print(f"*Carga: {self._peso_actual} kg / Máx: {self._peso_maximo} kg")
         
     def mover(self) -> None:
-        print(f"El camion de placa  {self._placa} se esta desplazando") 
+        print(f"-El camion de placa  {self._placa} se esta desplazando") 
      
     
